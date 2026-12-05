@@ -30,6 +30,7 @@ jobs:
           test -s .github/instructions/project-workflow.instructions.md
           test -s .github/instructions/java.instructions.md
           test -s .github/instructions/spring.instructions.md
+          test -s .github/instructions/testing.instructions.md
           test -s .agents/skills/spring-development/SKILL.md
           test -s .agents/skills/spring-development/references/web-api.md
           test -s .agents/skills/spring-development/references/data-and-transactions.md

@@ -1,17 +1,28 @@
 # Consolidation traceability
 
-This is a topic-level map of the six source files, not a claim that every example or sentence was copied. The decisions below identify intentionally changed, generalized, or omitted guidance. Original files remain unchanged.
+This records the original consolidation and subsequent changes to the installed guidance.
 
 ## Destination key
 
-- **Workflow**: `.github/copilot-instructions.md`
+- **Workflow**: `.github/instructions/project-workflow.instructions.md`
 - **Java**: `.github/instructions/java.instructions.md`
 - **Spring**: `.github/instructions/spring.instructions.md`
-- **Web**: `.github/skills/spring-development/references/web-api.md`
-- **Data**: `.github/skills/spring-development/references/data-and-transactions.md`
-- **Reliability**: `.github/skills/spring-development/references/reliability.md`
+- **Testing**: `.github/instructions/testing.instructions.md`
+- **Skill**: `.agents/skills/spring-development/SKILL.md`
+- **Web**: `.agents/skills/spring-development/references/web-api.md`
+- **Data**: `.agents/skills/spring-development/references/data-and-transactions.md`
+- **Reliability**: `.agents/skills/spring-development/references/reliability.md`
 
-## Source coverage
+## Latest guidance update
+
+| Supplied reference | Applied to | Decisions |
+| --- | --- | --- |
+| `java.instructions.md` | Java, Workflow | Follow the configured Java version. Add numeric precision, time, resource, exception, and concurrency rules. Require explicit authorization to run tests in the workflow. |
+| `spring.instructions.md` | Spring, Web, Data, Reliability | Require Spring evidence in the affected module and verify resolved versions. Preserve existing layer, configuration, serialization, and HTTP contracts. Scope observability to the affected path and use the color rubric on request. |
+| `testing.instructions.md` | Testing | Move test conventions to a path-scoped instruction. Follow the project-managed JUnit Jupiter version, construct unit-test subjects explicitly, and select the smallest Spring test context that exercises the contract. |
+| `SKILL.md` | Skill | Narrow activation to Spring behavior and route to references only as needed. Distinguish implementation, review, and troubleshooting outcomes. |
+
+## Original source coverage
 
 | Original | Sections | Destination or disposition |
 |---|---|---|
@@ -43,7 +54,7 @@ This is a topic-level map of the six source files, not a claim that every exampl
 | spring-instructions-4 | Injection and configuration | Spring; Lombok injection retained, format migration and property naming made context-sensitive. |
 | spring-instructions-4 | Layering, REST controllers and clients | Spring and Web; exception translation allowed, redundant Swagger interfaces removed, typed `RestClient` bodies required. |
 
-## Recorded decisions
+## Original recorded decisions
 
 These are the selections from the decision sheet, including free-form clarifications:
 
@@ -85,10 +96,6 @@ These are the selections from the decision sheet, including free-form clarificat
 36. Use relevant skills only when available; keep essential rules in instructions.
 
 The user also selected constructor injection with `@RequiredArgsConstructor`, the listed Lombok restrictions, JUnit 5/Mockito/AssertJ, camelCase `given...When...Then...` names, test helpers after tests, deterministic async synchronization, authorized focused validation, no per-task static-analysis setup prompt, project logging style, YAML for new projects or requested migrations, project property namespaces, contract-driven enum lookup and date/time types, and context-sensitive modern Java idioms.
-
-## Operational boundaries
-
-Requiring Jackson 3, Lombok, or observability may conflict with an existing project's dependencies. The bundle directs agents to report the gap and seek authorization before introducing dependencies or migrations; it does not pretend those requirements have been met. Existing APIs and configuration are not silently migrated.
 
 ## APM source layout
 
